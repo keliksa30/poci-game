@@ -33,6 +33,7 @@ import TableArena from './components/TableArena.jsx'
 import DrawCardFlipAnimation from './components/DrawCardFlipAnimation.jsx'
 import ArcadeModeArena from './components/ArcadeModeArena.jsx'
 import MainMenuScreen from './components/MainMenuScreen.jsx'
+import HelpModal from './components/HelpModal.jsx'
 import Icon from './components/Icon.jsx'
 import { Confetti } from './components/Confetti.jsx'
 
@@ -2079,80 +2080,7 @@ export default function App() {
         )}
 
         {/* F. HELP & RULES MODAL */}
-        {modalState === 'help' && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
-          >
-            <motion.div
-              initial={{ scale: 0.8, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              className="bg-white w-full max-w-[390px] rounded-[32px] p-5 flex flex-col gap-3 shadow-2xl border-2 border-[#F3D8C7] max-h-[85vh] overflow-y-auto text-left"
-            >
-              <div className="flex justify-between items-center pb-2 border-b border-[#F3D8C7]">
-                <h2 className="text-base font-black text-[#5C4A3D]" style={{ fontFamily: 'Nunito Sans' }}>
-                  Panduan & Aturan POCI
-                </h2>
-                <button
-                  onClick={() => setModalState(null)}
-                  className="w-8 h-8 rounded-full bg-[#FFF8F0] flex items-center justify-center text-[#877274]"
-                >
-                  <Icon name="close" size={18} />
-                </button>
-              </div>
-
-              <div className="space-y-3 text-xs text-[#5C4A3D]">
-                <div className="bg-[#FFF8F0] p-2.5 rounded-2xl border border-[#F3D8C7]">
-                  <div className="font-black text-[#9b4053] mb-1 flex items-center gap-1">
-                    <Icon name="stairs" size={14} className="text-[#D97706]" />
-                    <span>Sistem 10 Stages & Hukuman Kehilangan Stiker:</span>
-                  </div>
-                  <p className="text-[11px] font-bold leading-snug">
-                    • Setiap Bos memiliki <b>10 Stage berjenjang</b> dengan tantangan/modifier unik di tiap stage (Sugar Rush, Jam Kilat, Kantong Sempit, dll).<br />
-                    • <b>HUKUMAN TINGGI (HIGH STAKES):</b> Jika kamu kalah di suatu stage, <b>1 stiker aktifmu akan rusak/hilang</b>!<br />
-                    • Mengalahkan Stage 10 akan <b>membuka Mode Arcade untuk Bos tersebut</b>!
-                  </p>
-                </div>
-
-                <div className="bg-[#FFF8F0] p-2.5 rounded-2xl border border-[#F3D8C7]">
-                  <div className="font-black text-[#9b4053] mb-1 flex items-center gap-1">
-                    <Icon name="casino" size={14} className="text-[#D97706]" />
-                    <span>Mode Arcade (Target Poin):</span>
-                  </div>
-                  <p className="text-[11px] font-bold leading-snug">
-                    • Mode mengejar Target Poin (Small Blind, Big Blind, Boss Blind).<br />
-                    • Manfaatkan batasan jumlah Main Kartu (Plays) dan Buang Kartu (Discards) untuk mencetak skor setinggi mungkin!
-                  </p>
-                </div>
-
-                <div className="bg-[#FFF8F0] p-2.5 rounded-2xl border border-[#F3D8C7]">
-                  <div className="font-black text-[#9b4053] mb-1 flex items-center gap-1">
-                    <Icon name="crown" size={14} className="text-[#D97706]" />
-                    <span>Hierarki Tier Kartu & Meja:</span>
-                  </div>
-                  <p className="text-[11px] font-bold leading-snug">
-                    <b>Toy (High Tier)</b> &gt; <b>Food (Mid Tier)</b> &gt; <b>Snack (Low Tier)</b><br />
-                    • <b>Syarat Meja:</b> Tier kartumu $\ge$ Meja & Angka $\ge$ Meja.<br />
-                    • <b>Straight (Deret Urut 3+):</b> Mengalahkan angka & tier berapapun di meja!<br />
-                    • <b>4+ Kartu Sama:</b> Mengalahkan angka & tier berapapun di meja!<br />
-                    • <b>Kartu 0 (Badluck):</b> Me-reset meja menjadi bebas!<br />
-                    • <b>Instant Win (3x Lucky 8):</b> Kumpulkan 3 kartu Lucky 8 di tangan untuk menang instan +100 Poin Bonus!
-                  </p>
-                </div>
-              </div>
-
-              <motion.button
-                whileTap={{ scale: 0.95 }}
-                onClick={() => setModalState(null)}
-                className="w-full py-3.5 rounded-2xl clay-btn-pink text-white font-black text-sm sm:text-base shadow-lg mt-2 cursor-pointer"
-              >
-                SAYA MENGERTI!
-              </motion.button>
-            </motion.div>
-          </motion.div>
-        )}
+        <HelpModal isOpen={modalState === 'help'} onClose={() => setModalState(null)} />
 
         {/* G. STICKER INSPECT MODAL */}
         {inspectedSticker && (
