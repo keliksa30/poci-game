@@ -287,7 +287,9 @@ export const HelpModal = memo(function HelpModal({ isOpen, onClose }) {
                   <span>Arcade Mode (Target Score Chaser)</span>
                 </div>
                 <p className="text-[11px] font-bold text-[#6D28D9] leading-relaxed">
-                  Mode bebas ala Balatro! Kamu harus mencapai target skor ronde demi ronde dengan batasan jatah bermain (<i>Plays</i>) dan buang kartu (<i>Discards</i>).
+                  • <b>Aturan Bebas Main:</b> Di mode ini, kamu memegang <b>6 kartu di tangan</b> dengan <b>5 jatah jalan (Plays)</b> dan <b>4 jatah buang (Discards)</b>.<br />
+                  • 🎯 <b>Bonus Menimpa Meja (×1.5):</b> Setiap kombo yang kamu mainkan selalu menghasilkan poin. Jika kartumu juga mengalahkan kartu meja, kamu mendapat <b>Bonus Poin +50%</b>!<br />
+                  • Kumpulkan kombo terbaikmu untuk menembus Small Blind, Big Blind, hingga Boss Blind!
                 </p>
               </div>
 

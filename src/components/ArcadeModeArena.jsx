@@ -2,7 +2,8 @@ import React, { useState, useMemo, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   createDeck,
-  shuffle
+  shuffle,
+  canBeatTableCard
 } from '../game/deck.js'
 import {
   evaluatePlayedCards
@@ -38,8 +39,8 @@ export default function ArcadeModeArena({
   const [blindNum, setBlindNum] = useState(1)
   const blind = useMemo(() => getArcadeBlind(blindNum), [blindNum])
   const [blindScore, setBlindScore] = useState(0)
-  const [playsLeft, setPlaysLeft] = useState(4)
-  const [discardsLeft, setDiscardsLeft] = useState(3)
+  const [playsLeft, setPlaysLeft] = useState(5)
+  const [discardsLeft, setDiscardsLeft] = useState(4)
   const [showExitConfirm, setShowExitConfirm] = useState(false)
 
   const handleExit = onExitToMenu || onExitToStairs
@@ -82,13 +83,13 @@ export default function ArcadeModeArena({
     setTimeout(() => setScoreBubble(null), 1100)
   }
 
-  // --- INITIALIZE RUN / BLIND ---
+  // --- INITIALIZE RUN / BLIND (6 Cards Hand) ---
   function startBlind(targetBlindNum = 1) {
     const blindConf = getArcadeBlind(targetBlindNum)
     const freshDeck = shuffle(createDeck())
-    const initialHand = freshDeck.slice(0, 5)
-    const leadTable = freshDeck[5]
-    const remainingDeck = freshDeck.slice(6)
+    const initialHand = freshDeck.slice(0, 6)
+    const leadTable = freshDeck[6]
+    const remainingDeck = freshDeck.slice(7)
 
     setBlindNum(targetBlindNum)
     setBlindScore(0)
@@ -110,12 +111,12 @@ export default function ArcadeModeArena({
     // eslint-disable-next-line
   }, [selectedBossId])
 
-  // --- REPLENISH HAND UP TO 5 CARDS ---
-  function fillHandUpToFive(currentHand, currentDeck) {
+  // --- REPLENISH HAND UP TO 6 CARDS ---
+  function fillHandUpToSix(currentHand, currentDeck) {
     let nextHand = [...currentHand]
     let nextDeck = [...currentDeck]
 
-    while (nextHand.length < 5 && nextDeck.length > 0) {
+    while (nextHand.length < 6 && nextDeck.length > 0) {
       const { card, remaining } = applyDrawStickers(nextDeck, true, ownedStickers)
       if (card) {
         nextHand.push(card)
@@ -134,7 +135,58 @@ export default function ArcadeModeArena({
 
   const liveEvaluation = useMemo(() => {
     if (selectedCards.length === 0) return null
-    return evaluatePlayedCards(selectedCards, tableCard)
+
+    // Standalone combo evaluation (does not lock player if below table)
+    const rawEval = evaluatePlayedCards(selectedCards, null)
+    if (!rawEval || !rawEval.isValid) return rawEval
+
+    // Check Table Dominance Bonus
+    let isDominant = false
+    if (!tableCard) {
+      isDominant = true
+    } else if (
+      rawEval.comboName.includes('straight') ||
+      rawEval.comboName.includes('dopamine') ||
+      rawEval.comboName.includes('fundrenaline_4') ||
+      rawEval.comboName.includes('fundrenaline_multi') ||
+      rawEval.comboName.includes('badluck')
+    ) {
+      isDominant = true
+    } else if (rawEval.dominantCard && canBeatTableCard(rawEval.dominantCard, tableCard)) {
+      isDominant = true
+    }
+
+    let multiplier = rawEval.multiplier || 1
+    let bonusPoints = rawEval.bonusPoints || 0
+    let dominanceMultiplier = 1
+
+    // Lucky 8 bonus in Arcade
+    const luckyCount = selectedCards.filter(c => c.num === 8).length
+    if (luckyCount > 0) {
+      bonusPoints += luckyCount * 15
+    }
+
+    // Badluck 0 bonus in Arcade
+    const zeroCount = selectedCards.filter(c => c.num === 0).length
+    if (zeroCount > 0) {
+      bonusPoints += zeroCount * 10
+    }
+
+    if (isDominant && tableCard) {
+      dominanceMultiplier = 1.5
+    }
+
+    const baseScore = rawEval.basePoints || selectedCards.reduce((s, c) => s + Number(c.num), 0)
+    const finalScore = Math.round((baseScore * multiplier + bonusPoints) * dominanceMultiplier)
+    const bonusText = isDominant && tableCard ? ' 🎯 Table Bonus (×1.5)' : ''
+
+    return {
+      ...rawEval,
+      isValid: true,
+      isDominant,
+      finalScore,
+      comboTitle: `${rawEval.comboTitle || 'Kartu'}${bonusText}`
+    }
   }, [selectedCards, tableCard])
 
   function toggleCardSelection(card) {
@@ -171,8 +223,8 @@ export default function ArcadeModeArena({
 
     // Update Table & Hand
     const remainingHand = playerHand.filter(c => !selectedCardIds.includes(c.id))
-    const nextTable = liveEvaluation.newTableCard || tableCard
-    const { nextHand, nextDeck } = fillHandUpToFive(remainingHand, deck)
+    const nextTable = liveEvaluation.newTableCard || (selectedCards.length > 0 ? selectedCards[selectedCards.length - 1] : tableCard)
+    const { nextHand, nextDeck } = fillHandUpToSix(remainingHand, deck)
 
     setTableCard(nextTable)
     setTablePile(prev => [...prev, ...selectedCards])
@@ -221,7 +273,7 @@ export default function ArcadeModeArena({
     setDiscardsLeft(newDiscardsLeft)
 
     const remainingHand = playerHand.filter(c => !selectedCardIds.includes(c.id))
-    const { nextHand, nextDeck } = fillHandUpToFive(remainingHand, deck)
+    const { nextHand, nextDeck } = fillHandUpToSix(remainingHand, deck)
 
     setPlayerHand(nextHand)
     setDeck(nextDeck)
@@ -388,7 +440,7 @@ export default function ArcadeModeArena({
 
       {/* PLAYER HAND CARDS */}
       <div className="px-2 flex flex-col gap-1 z-10 relative">
-        <div className="flex gap-2.5 overflow-x-auto pt-4 pb-2 px-3 justify-center items-center min-h-[150px]">
+        <div className="flex gap-1.5 sm:gap-2.5 overflow-x-auto pt-4 pb-2 px-1 justify-center items-center min-h-[140px]">
           <AnimatePresence>
             {playerHand.map(card => {
               const isSelected = selectedCardIds.includes(card.id)
@@ -399,8 +451,8 @@ export default function ArcadeModeArena({
                   whileTap={{ scale: 0.94 }}
                   animate={isSelected ? { y: -16, scale: 1.05 } : { y: 0, scale: 1 }}
                   transition={{ type: 'spring', damping: 20, stiffness: 350 }}
-                  className={`w-[74px] sm:w-[84px] aspect-[0.68] rounded-[20px] cursor-pointer relative shrink-0 overflow-hidden transition-all
-                    ${isSelected ? 'ring-4 ring-[#FF8FA3] shadow-xl' : 'shadow-md'}`}
+                  className={`w-[58px] sm:w-[68px] aspect-[0.68] rounded-[18px] sm:rounded-[20px] cursor-pointer relative shrink-0 overflow-hidden transition-all
+                    ${isSelected ? 'ring-3 sm:ring-4 ring-[#FF8FA3] shadow-xl' : 'shadow-md'}`}
                 >
                   <CardArt type={card.type} num={card.num} />
                 </motion.div>

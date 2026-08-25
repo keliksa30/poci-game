@@ -108,14 +108,14 @@ export function getStageModifier(stage = 1) {
  * Arcade Mode Blinds (Balatro Style Target Score Progression)
  */
 export const BASE_ARCADE_BLINDS = [
-  { blind: 1, name: 'Small Blind', targetScore: 80, plays: 4, discards: 3, reward: 15 },
-  { blind: 2, name: 'Big Blind', targetScore: 220, plays: 4, discards: 3, reward: 25 },
-  { blind: 3, name: 'Boss Blind', targetScore: 500, plays: 4, discards: 2, reward: 40 },
-  { blind: 4, name: 'Master Blind', targetScore: 1100, plays: 4, discards: 2, reward: 60 },
-  { blind: 5, name: 'Grand Blind', targetScore: 2400, plays: 4, discards: 2, reward: 90 },
-  { blind: 6, name: 'Ultra Blind', targetScore: 5200, plays: 4, discards: 2, reward: 130 },
-  { blind: 7, name: 'Overpower Blind', targetScore: 11500, plays: 4, discards: 1, reward: 180 },
-  { blind: 8, name: 'Infinite Blind', targetScore: 25000, plays: 4, discards: 1, reward: 250 }
+  { blind: 1, name: 'Small Blind', targetScore: 35, plays: 5, discards: 4, reward: 15 },
+  { blind: 2, name: 'Big Blind', targetScore: 75, plays: 5, discards: 4, reward: 25 },
+  { blind: 3, name: 'Boss Blind', targetScore: 140, plays: 5, discards: 3, reward: 40 },
+  { blind: 4, name: 'Master Blind', targetScore: 240, plays: 5, discards: 3, reward: 60 },
+  { blind: 5, name: 'Grand Blind', targetScore: 380, plays: 5, discards: 3, reward: 90 },
+  { blind: 6, name: 'Ultra Blind', targetScore: 600, plays: 5, discards: 2, reward: 130 },
+  { blind: 7, name: 'Overpower Blind', targetScore: 950, plays: 5, discards: 2, reward: 180 },
+  { blind: 8, name: 'Infinite Blind', targetScore: 1500, plays: 5, discards: 2, reward: 250 }
 ]
 
 export function getArcadeBlind(blindNum = 1) {
@@ -126,15 +126,15 @@ export function getArcadeBlind(blindNum = 1) {
   // Infinite scaling past blind 8
   const base = BASE_ARCADE_BLINDS[BASE_ARCADE_BLINDS.length - 1]
   const diff = blindNum - BASE_ARCADE_BLINDS.length
-  const scaledTarget = Math.floor(base.targetScore * Math.pow(2.2, diff))
+  const scaledTarget = Math.floor(base.targetScore * Math.pow(1.5, diff))
   const scaledReward = base.reward + diff * 60
 
   return {
     blind: blindNum,
     name: `Cosmic Blind ${blindNum}`,
     targetScore: scaledTarget,
-    plays: 4,
-    discards: Math.max(1, 2 - Math.floor(diff / 3)),
+    plays: 5,
+    discards: Math.max(2, 3 - Math.floor(diff / 4)),
     reward: scaledReward
   }
 }
