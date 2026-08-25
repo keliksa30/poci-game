@@ -1109,7 +1109,7 @@ export default function App() {
   }
 
   return (
-    <div className="bg-[#FFF7ED] min-h-screen flex flex-col w-full max-w-[440px] mx-auto relative overflow-x-hidden select-none pb-16">
+    <div className={`bg-[#FFF7ED] min-h-screen flex flex-col w-full max-w-[440px] mx-auto relative overflow-x-hidden select-none ${hasStarted ? 'pb-16' : ''}`}>
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;700&family=JetBrains+Mono:wght@700;800&display=swap');`}</style>
 
       {/* Main Menu Screen */}
@@ -1147,13 +1147,16 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Confetti Particle Burst */}
-      <AnimatePresence>
-        {showConfetti && <Confetti count={45} />}
-      </AnimatePresence>
+      {/* Gameplay Elements: Only rendered when game is active */}
+      {hasStarted && (
+        <>
+          {/* Confetti Particle Burst */}
+          <AnimatePresence>
+            {showConfetti && <Confetti count={45} />}
+          </AnimatePresence>
 
-      {/* 1. TOP HEADER NAVBAR */}
-      <header className="sticky top-0 z-40 bg-[#FFF7ED]/95 backdrop-blur-md pt-2 px-3 pb-1">
+          {/* 1. TOP HEADER NAVBAR */}
+          <header className="sticky top-0 z-40 bg-[#FFF7ED]/95 backdrop-blur-md pt-2 px-3 pb-1">
         <div className="clay-nav py-1.5 px-3 shadow-md flex items-center justify-between">
           <div className="flex items-center gap-2">
             {/* Exit to Main Menu Button */}
@@ -1563,6 +1566,8 @@ export default function App() {
           })}
         </div>
       </footer>
+      </>
+    )}
 
       {/* 4. MODALS: ROUND WON / LOST / SHOP / HELP */}
       <AnimatePresence>
