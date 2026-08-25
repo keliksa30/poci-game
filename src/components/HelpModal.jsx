@@ -242,7 +242,7 @@ export const HelpModal = memo(function HelpModal({ isOpen, onClose }) {
                 </div>
                 <div className="text-[11px] font-bold text-[#92400E] space-y-1 leading-relaxed">
                   <p>• <b>Curi Nilai Meja:</b> Saat kartu 8 ditarik dari tumpukan (draw), kamu otomatis mendapat tambahan skor sebesar nilai kartu yang sedang ada di meja!</p>
-                  <p>• 🏆 <b>MENANG INSTAN:</b> Jika kamu berhasil mengumpulkan <b>4 kartu angka 8</b> di tanganmu, kamu langsung dinyatakan <b>MENANG RONDE SEKETIKA</b>!</p>
+                  <p>• 🏆 <b>MENANG INSTAN:</b> Jika kamu berhasil mengumpulkan <b>3 kartu angka 8</b> di tanganmu, kamu langsung dinyatakan <b>MENANG RONDE SEKETIKA</b>!</p>
                 </div>
               </div>
 
