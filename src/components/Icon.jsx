@@ -4,6 +4,16 @@ import { memo } from 'react'
  * POCI Cute Icon Component
  * Powered by Google Material Symbols Rounded with cute soft styling
  */
+const ICON_ALIASES = {
+  sparkles: 'auto_awesome',
+  sparkle: 'auto_awesome',
+  trash: 'delete',
+  coins: 'monetization_on',
+  coin: 'monetization_on',
+  shop: 'storefront',
+  restart: 'restart_alt'
+}
+
 export const Icon = memo(function Icon({
   name = 'star',
   size = 18,
@@ -11,9 +21,11 @@ export const Icon = memo(function Icon({
   className = '',
   style = {}
 }) {
+  const iconGlyph = ICON_ALIASES[name] || name
+
   return (
     <span
-      className={`material-symbols-rounded inline-flex items-center justify-center select-none align-middle shrink-0 leading-none ${className}`}
+      className={`material-symbols-rounded inline-flex items-center justify-center select-none align-middle shrink-0 leading-none overflow-hidden ${className}`}
       style={{
         fontSize: `${size}px`,
         width: `${size}px`,
@@ -23,7 +35,7 @@ export const Icon = memo(function Icon({
       }}
       aria-hidden="true"
     >
-      {name}
+      {iconGlyph}
     </span>
   )
 })

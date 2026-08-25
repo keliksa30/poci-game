@@ -136,7 +136,7 @@ export const MainMenuScreen = memo(function MainMenuScreen({
           </div>
         ) : (
           <div className="bg-[#FFFDF8] border border-[#F3D8C7] rounded-full px-3 py-1 mb-3 text-[10px] font-bold text-[#877274] shadow-sm flex items-center gap-1.5">
-            <Icon name="sparkles" size={13} className="text-[#D97706]" />
+            <Icon name="auto_awesome" size={13} className="text-[#D97706]" />
             <span>Siap memulai petualangan 9 Stair & 90 Stage</span>
           </div>
         )}
