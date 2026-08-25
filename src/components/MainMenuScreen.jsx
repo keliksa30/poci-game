@@ -27,8 +27,10 @@ export const MainMenuScreen = memo(function MainMenuScreen({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-30 bg-[#FFF7ED] flex flex-col items-center justify-between p-4 max-w-[440px] mx-auto overflow-y-auto"
+      className="fixed inset-0 z-30 bg-[#FFF7ED] flex flex-col items-center justify-between px-4 max-w-[440px] mx-auto overflow-y-auto"
       style={{
+        paddingTop: 'max(env(safe-area-inset-top, 0px), 16px)',
+        paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 16px)',
         backgroundImage: 'radial-gradient(circle at center, rgba(155,64,83,0.06) 1.2px, transparent 1.2px)',
         backgroundSize: '22px 22px'
       }}

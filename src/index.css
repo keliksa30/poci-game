@@ -1,8 +1,37 @@
-@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#FFF7ED;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}
+@layer base {
+  :root {
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+  }
+  html, body {
+    width: 100vw;
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    margin: 0;
+    padding: 0;
+    background-color: #FFF7ED;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  body {
+    overscroll-behavior: none;
+  }
+  .pb-safe {
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
+  }
+  .pt-safe {
+    padding-top: max(env(safe-area-inset-top, 0px), 14px);
+  }
+}
+::-webkit-scrollbar { display: none; }
 * { font-family: 'Plus Jakarta Sans', sans-serif; }
-.font-title-md{font-family:'Nunito Sans',sans-serif}
-.font-display{font-family:'Nunito Sans',sans-serif}
-.font-mono-xl{font-family:'JetBrains Mono',monospace}
+.font-title-md { font-family: 'Nunito Sans', sans-serif; }
+.font-display { font-family: 'Nunito Sans', sans-serif; }
+.font-mono-xl { font-family: 'JetBrains Mono', monospace; }
 
 /* Claymorphism (Clay UI) Design System */
 .clay-card {

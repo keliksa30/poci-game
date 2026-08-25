@@ -20,13 +20,17 @@ export const HelpModal = memo(function HelpModal({ isOpen, onClose }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 select-none"
+      style={{
+        paddingTop: 'max(env(safe-area-inset-top, 0px), 16px)',
+        paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 16px)'
+      }}
     >
       <motion.div
         initial={{ scale: 0.9, y: 15 }}
         animate={{ scale: 1, y: 0 }}
         exit={{ scale: 0.9, y: 15 }}
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-        className="bg-white w-full max-w-[420px] rounded-[32px] p-4 sm:p-5 flex flex-col shadow-2xl border-3 border-[#F3D8C7] max-h-[88vh] text-left"
+        className="bg-white w-full max-w-[420px] rounded-[32px] p-4 sm:p-5 flex flex-col shadow-2xl border-3 border-[#F3D8C7] max-h-[82vh] text-left"
         style={{
           boxShadow: '0 20px 40px -8px rgba(92, 74, 61, 0.25), inset 0 2px 4px rgba(255, 255, 255, 0.9)'
         }}

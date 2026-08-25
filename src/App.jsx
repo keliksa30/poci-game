@@ -1110,7 +1110,12 @@ export default function App() {
   }
 
   return (
-    <div className={`bg-[#FFF7ED] min-h-screen flex flex-col w-full max-w-[440px] mx-auto relative overflow-x-hidden select-none ${hasStarted ? 'pb-16' : ''}`}>
+    <div
+      className="bg-[#FFF7ED] min-h-screen flex flex-col w-full max-w-[440px] mx-auto relative overflow-x-hidden select-none"
+      style={{
+        paddingBottom: hasStarted ? 'calc(76px + env(safe-area-inset-bottom, 0px))' : undefined
+      }}
+    >
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;700&family=JetBrains+Mono:wght@700;800&display=swap');`}</style>
 
       {/* Main Menu Screen */}
@@ -1157,7 +1162,12 @@ export default function App() {
           </AnimatePresence>
 
           {/* 1. TOP HEADER NAVBAR */}
-          <header className="sticky top-0 z-40 bg-[#FFF7ED]/95 backdrop-blur-md pt-2 px-3 pb-1">
+          <header
+            className="sticky top-0 z-40 bg-[#FFF7ED]/95 backdrop-blur-md px-3 pb-1.5 shadow-sm"
+            style={{
+              paddingTop: 'max(env(safe-area-inset-top, 0px), 12px)'
+            }}
+          >
         <div className="clay-nav py-1.5 px-3 shadow-md flex items-center justify-between">
           <div className="flex items-center gap-2">
             {/* Exit to Main Menu Button */}
@@ -1512,7 +1522,10 @@ export default function App() {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="fixed bottom-20 inset-x-6 z-40 bg-[#5C4A3D]/95 text-white backdrop-blur-md rounded-2xl py-2 px-4 text-center text-xs font-black shadow-lg"
+                className="fixed inset-x-6 z-40 bg-[#5C4A3D]/95 text-white backdrop-blur-md rounded-2xl py-2 px-4 text-center text-xs font-black shadow-lg"
+                style={{
+                  bottom: 'calc(72px + env(safe-area-inset-bottom, 0px))'
+                }}
               >
                 {toastMsg}
               </motion.div>
@@ -1533,7 +1546,12 @@ export default function App() {
       )}
 
       {/* 3. BOTTOM FOOTER BAR (Sticker Shelf) */}
-      <footer className="fixed bottom-0 inset-x-0 z-40 clay-footer max-w-[440px] mx-auto py-2.5 px-4 flex items-center justify-between">
+      <footer
+        className="fixed bottom-0 inset-x-0 z-40 clay-footer max-w-[440px] mx-auto pt-2.5 px-4 flex items-center justify-between shadow-[0_-8px_24px_rgba(92,74,61,0.08)]"
+        style={{
+          paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 12px)'
+        }}
+      >
         <span className="text-[11px] font-black text-[#877274] tracking-wider uppercase" style={{ fontFamily: 'Nunito Sans' }}>
           STICKER ({ownedStickers.filter(Boolean).length}/5)
         </span>
@@ -1579,6 +1597,10 @@ export default function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
+            style={{
+              paddingTop: 'max(env(safe-area-inset-top, 0px), 16px)',
+              paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 16px)'
+            }}
           >
             <motion.div
               initial={{ scale: 0.8, y: 20 }}
@@ -1673,6 +1695,10 @@ export default function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
+            style={{
+              paddingTop: 'max(env(safe-area-inset-top, 0px), 16px)',
+              paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 16px)'
+            }}
           >
             <motion.div
               initial={{ scale: 0.8, y: 20 }}
@@ -1758,6 +1784,10 @@ export default function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
+            style={{
+              paddingTop: 'max(env(safe-area-inset-top, 0px), 16px)',
+              paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 16px)'
+            }}
           >
             <motion.div
               initial={{ scale: 0.8, y: 20 }}
@@ -1823,6 +1853,10 @@ export default function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
+            style={{
+              paddingTop: 'max(env(safe-area-inset-top, 0px), 16px)',
+              paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 16px)'
+            }}
           >
             <motion.div
               initial={{ scale: 0.8, y: 20 }}
@@ -1874,6 +1908,10 @@ export default function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
+            style={{
+              paddingTop: 'max(env(safe-area-inset-top, 0px), 16px)',
+              paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 16px)'
+            }}
           >
             <motion.div
               initial={{ scale: 0.8, y: 20 }}
@@ -2028,6 +2066,10 @@ export default function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
+            style={{
+              paddingTop: 'max(env(safe-area-inset-top, 0px), 16px)',
+              paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 16px)'
+            }}
           >
             <motion.div
               initial={{ scale: 0.85, y: 20 }}
@@ -2089,6 +2131,10 @@ export default function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
+            style={{
+              paddingTop: 'max(env(safe-area-inset-top, 0px), 16px)',
+              paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 16px)'
+            }}
           >
             <motion.div
               initial={{ scale: 0.8, y: 20 }}
