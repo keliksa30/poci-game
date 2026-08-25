@@ -38,7 +38,7 @@
 
 ### 2. Special Number Mechanics (0 & 8)
 - 💀 **0 (Badluck):** Disruptor card! Clears/resets the table, applies score penalties, or burns opponent resources.
-- ⭐ **8 (Lucky):** Lucky star card! Instantly steals the table card's point value upon drawing. Holding 4 Lucky 8s in hand triggers an **Instant Win** 🏆!
+- ⭐ **8 (Lucky):** Lucky star card! Instantly steals the table card's point value upon drawing. Holding 3 Lucky 8s in hand triggers an **Instant Win** 🏆!
 
 ### 3. Core Table Combo System
 | Combo Name | Requirement | Effect & Multiplier |
